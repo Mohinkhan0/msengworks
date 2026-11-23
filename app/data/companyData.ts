@@ -50,7 +50,7 @@ export const COMPANY_CONFIG = {
   secondaryPhoneRaw: "+917456917763",
   email: "info@msengineeringworks.com",
   supportEmail: "info@msengineeringworks.com",
-  whatsappNumber: "919259136185",
+  whatsappNumber: "917456917763",
   whatsappMessage: "Hello MS Engineering Works, I would like to inquire about your machinery and engineering services.",
   address: {
     street: "Gali No.2, Santpura Gali, behind Vishal Mega Mart",
@@ -119,69 +119,66 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Connecting arms, eccentric shafts, & gears",
       "Custom dimensional matching for imported machines",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=900&q=80",
+    imageUrl: "/img/loom-parts.jpg",
     imageAlt: "Precision machined metal gears and mechanical needle loom spare parts",
     tag: "High Demand",
   },
   {
-    id: "custom-die-manufacturing",
-    slug: "custom-die-manufacturing",
-    title: "Custom Die Manufacturing",
-    subtitle: "Tooling, Punching & Stamping Dies",
+    id: "drilling-grinding-machining",
+    slug: "drilling-grinding-machining-services",
+    title: "Drilling, Boring & Surface Grinding",
+    subtitle: "Precision Hole Making & Surface Finish",
     shortDescription:
-      "Precision design and manufacturing of custom stamping dies, blanking dies, forming dies, and progressive press tools tailored to exacting industrial specifications.",
+      "Comprehensive multi-spindle radial drilling, bore honing, cylindrical grinding, and micro-precision surface finishing on all metal alloys.",
     fullDescription:
-      "Using premium tool steels (D2, D3, HCHCr) and precision grinding techniques, our dies guarantee sharp cutting edges, exceptional cycle life, and consistent repeatability.",
+      "Our workshop handles heavy radial drilling, counter-boring, precise hole tapping, bore alignments, and micron-level surface finishes on shafts, plates, and blocks.",
     features: [
-      "Blanking, piercing, forming & progressive dies",
-      "Hardened and tempered tool steel grades",
-      "CAD/CAM guided design and tight tolerances",
-      "Die re-sharpening, testing, and maintenance",
+      "Precision surface & cylindrical grinding to micron levels",
+      "Heavy radial drilling and multi-spindle tapping",
+      "Internal bore grinding, honing & keyway slotting",
+      "Mild steel, alloy steel, cast iron & bronze work",
+    ],
+    imageUrl: "/img/drilling-grinding.jpg",
+    imageAlt: "Industrial precision drilling and surface grinding in workshop",
+    tag: "Machining Work",
+  },
+  {
+    id: "welding-and-fabrication",
+    slug: "welding-and-fabrication-services",
+    title: "Welding & Structural Fabrication",
+    subtitle: "Certified MIG, TIG & ARC Metal Fabrication",
+    shortDescription:
+      "Heavy-duty industrial welding, structural frame assembly, base plates, custom brackets, and certified fabrication built for continuous industrial duty.",
+    fullDescription:
+      "Using certified MIG, TIG, and ARC welding processes, we construct rigid vibration-free machine bases, factory structures, and heavy fabricated components.",
+    features: [
+      "Heavy structural machine frames & chassis fabrication",
+      "Precision MIG, TIG & ARC certified welding",
+      "Stress-relieved weldments & distortion control",
+      "Custom industrial brackets, mounts & baseplates",
+    ],
+    imageUrl: "/img/welding-fabrication.jpg",
+    imageAlt: "Industrial welder working on structural metal fabrication with sparks flying",
+    tag: "Heavy Fabrication",
+  },
+  {
+    id: "custom-die-manufacturing",
+    slug: "custom-die-making-manufacturing",
+    title: "Tool & Die Making (Die Manufacturing)",
+    subtitle: "Custom Stamping, Punching & Blanking Dies",
+    shortDescription:
+      "High-precision design, development, and manufacturing of custom stamping dies, blanking tools, punching dies, and progressive press tools.",
+    fullDescription:
+      "Using premium hardened tool steels (D2, D3, HCHCr) and precision surface grinding, our dies deliver razor-sharp cutting edges, micro-tolerance alignment, and maximum production cycle life.",
+    features: [
+      "Blanking, piercing, forming & progressive press dies",
+      "Premium hardened D2 & HCHCr tool steel (58-62 HRC)",
+      "CAD-guided custom profile design & micro tolerances",
+      "Die re-sharpening, testing, and overhaul maintenance",
     ],
     imageUrl: "/img/die.jpg",
-    imageAlt: "Custom precision industrial metal die and tool manufacturing",
-    tag: "Tool & Die",
-  },
-  {
-    id: "drilling-grinding-welding",
-    slug: "drilling-grinding-welding-services",
-    title: "Drilling, Grinding & Welding",
-    subtitle: "Surface Finishing & Heavy Fabrication",
-    shortDescription:
-      "Comprehensive workshop machining including radial drilling, surface grinding, cylindrical grinding, and certified MIG/TIG welding fabrication.",
-    fullDescription:
-      "Our multi-capability workshop handles structural welding frames, base plates, precise hole tapping, bore alignments, and micron-level surface finishes on all industrial metals.",
-    features: [
-      "Precision surface and cylindrical grinding",
-      "Heavy radial drilling and multi-spindle tapping",
-      "Structural MIG, TIG, and ARC welding fabrication",
-      "Stress-relieved weldments and machine frames",
-    ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "Industrial welder working on structural metal fabrication with sparks flying",
-    tag: "Machining & Fab",
-  },
-  {
-    id: "repairing-and-maintenance",
-    slug: "industrial-machine-repairing-maintenance",
-    title: "Industrial Repairing & Maintenance",
-    subtitle: "Overhauling, Reconditioning & Breakdown Support",
-    shortDescription:
-      "Expert troubleshooting, mechanical reconditioning, spindle rebuilds, alignment corrections, and routine preventive maintenance for factory machinery.",
-    fullDescription:
-      "We minimize plant downtime with prompt diagnosis, on-site disassembly, precision shaft re-sleeving, bearing replacements, and total overhauling of textile and engineering machinery.",
-    features: [
-      "Complete needle loom reconditioning & tuning",
-      "Lathe spindle, carriage & headstock rebuilding",
-      "Emergency breakdown repair & wear part replacement",
-      "Annual maintenance contracts (AMC) available",
-    ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "Industrial technician repairing and servicing heavy manufacturing machinery",
-    tag: "Rapid Support",
+    imageAlt: "Custom precision industrial metal die making and press tool manufacturing",
+    tag: "Die Specialist",
   },
 ];
 
@@ -215,8 +212,7 @@ export const PRODUCTS_DATA: ProductItem[] = [
       "100% interchangeable with standard loom makes",
       "High tensile resistance under high-RPM loads",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=900&q=80",
+    imageUrl: "/img/loom-parts.jpg",
     imageAlt: "Set of precision industrial spare parts and gear assemblies for needle loom",
   },
   {
@@ -232,8 +228,7 @@ export const PRODUCTS_DATA: ProductItem[] = [
       "Surface finish: Ra 0.4 to 1.6 μm",
       "Comprehensive dimensional inspection report",
     ],
-    imageUrl:
-      "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80",
+    imageUrl: "/img/drilling-grinding.jpg",
     imageAlt: "Machined mechanical components and heavy duty steel fixtures",
   },
   {

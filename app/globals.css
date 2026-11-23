@@ -988,3 +988,31 @@ button {
     font-size: 0.85rem !important;
   }
 }
+
+/* ==========================================================================
+   CONTACT SECTION (Responsive Two-Column Form & Details)
+   ========================================================================== */
+.contact-section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.22fr;
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+.contact-form-row {
+  display: flex;
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .contact-section-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .contact-form-row {
+    flex-direction: column !important;
+    gap: 1.25rem !important;
+  }
+}
+

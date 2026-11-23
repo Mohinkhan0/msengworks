@@ -4,14 +4,11 @@ import React, { useState } from "react";
 import {
   MapPin,
   Phone,
-  Mail,
   MessageSquare,
-  Clock,
   Send,
   CheckCircle2,
   AlertCircle,
-  FileText,
-  ShieldCheck,
+  ExternalLink,
 } from "lucide-react";
 import { COMPANY_CONFIG } from "../data/companyData";
 
@@ -21,7 +18,7 @@ export default function ContactSection() {
     phone: "",
     email: "",
     service: "Lathe Machine Work (Kharad Work)",
-    details: "",
+    message: "",
   });
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -35,15 +32,15 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim() || !formData.email.trim()) {
+    if (!formData.name.trim() || !formData.phone.trim()) {
       setStatus("error");
-      setErrorMessage("Please fill in all required fields (Name, Phone, and Email).");
+      setErrorMessage("Please fill in all required fields (Name and Phone Number).");
       return;
     }
 
     setStatus("submitting");
 
-    // Simulate reliable client submission with clear feedback
+    // Simulate reliable enquiry dispatch
     setTimeout(() => {
       setStatus("success");
       setFormData({
@@ -51,295 +48,587 @@ export default function ContactSection() {
         phone: "",
         email: "",
         service: "Lathe Machine Work (Kharad Work)",
-        details: "",
+        message: "",
       });
-    }, 700);
+    }, 600);
   };
 
-  const whatsappUrl = `https://wa.me/${COMPANY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    COMPANY_CONFIG.whatsappMessage
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `MS Engineering Works, ${COMPANY_CONFIG.address.fullAddress}`
+  )}`;
+
+  const whatsappDirectUrl = `https://wa.me/${COMPANY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    formData.name
+      ? `Hello MS Engineering Works, my name is ${formData.name}. I am inquiring about ${formData.service}. ${formData.message ? `Details: ${formData.message}` : ""}`
+      : COMPANY_CONFIG.whatsappMessage
   )}`;
 
   return (
     <section
       id="contact"
-      aria-label="Contact Us and Request a Quote"
-      className="py-16 md:py-24 bg-white text-[#252B33]"
+      aria-label="Contact MS Engineering Works"
+      style={{
+        backgroundColor: "#f4f8fc",
+        padding: "4.5rem clamp(2rem, 6vw, 5rem)",
+        borderTop: "1px solid #cbdceb",
+        borderBottom: "1px solid #cbdceb",
+      }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div style={{ maxWidth: 1180, margin: "0 auto", width: "100%" }}>
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#172B45] text-white text-xs font-bold tracking-widest uppercase">
-            <Mail className="w-3.5 h-3.5 text-[#F28C28]" />
-            <span>Get In Touch</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#172B45] tracking-tight">
-            Request an Industrial Quote &amp; Consultation
+        <div style={{ textAlign: "center", maxWidth: 760, margin: "0 auto 3.5rem auto" }}>
+          <h2
+            style={{
+              color: "#0b1f36",
+              fontSize: "clamp(1.85rem, 3.6vw, 2.6rem)",
+              fontWeight: 900,
+              letterSpacing: "-0.02em",
+              lineHeight: 1.2,
+              margin: "0 0 1rem 0",
+            }}
+          >
+            Contact <span style={{ color: "#1e7fd4" }}>Us</span>
           </h2>
-          <p className="text-base text-slate-600 leading-relaxed">
-            Have a custom requirement, mechanical drawing, or need urgent machine spare parts?
-            Fill out the form below or connect directly with our technical engineering team.
+
+          <p
+            style={{
+              color: "#475569",
+              fontSize: "1rem",
+              lineHeight: 1.6,
+              margin: 0,
+            }}
+          >
+            Have a custom requirement, mechanical drawing, or need machine spare parts?
+            Call us directly, visit our workshop, or submit your details in the form below.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left Column: Contact Information Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#172B45] text-white p-8 rounded-sm shadow-xl space-y-6 border border-[#263D57]">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#F28C28]">
-                  Plant &amp; Sales Office
-                </span>
-                <h3 className="text-xl font-bold mt-1 text-white">
-                  {COMPANY_CONFIG.name}
-                </h3>
+        {/* Two Column Layout: Left Details + Right Form */}
+        <div className="contact-section-grid">
+          {/* ================= LEFT COLUMN: CONTACT DETAILS & ADDRESS ================= */}
+          <div
+            style={{
+              backgroundColor: "#0b1f36",
+              color: "#e2e8f0",
+              borderRadius: 12,
+              padding: "2.5rem 2rem",
+              boxShadow: "0 14px 35px rgba(11, 31, 54, 0.25)",
+              border: "1px solid #1e456d",
+              display: "flex",
+              flexDirection: "column",
+              gap: "1.75rem",
+            }}
+          >
+            <div>
+              <span
+                style={{
+                  fontSize: "0.75rem",
+                  fontWeight: 800,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.08em",
+                  color: "#f28c28",
+                  display: "block",
+                  marginBottom: "0.35rem",
+                }}
+              >
+                Manufacturing Plant &amp; Office
+              </span>
+              <h3
+                style={{
+                  color: "#ffffff",
+                  fontSize: "1.5rem",
+                  fontWeight: 800,
+                  margin: 0,
+                  letterSpacing: "-0.01em",
+                }}
+              >
+                {COMPANY_CONFIG.name}
+              </h3>
+              <p style={{ color: "#94a3b8", fontSize: "0.875rem", marginTop: "0.35rem", margin: 0 }}>
+                {COMPANY_CONFIG.tagline}
+              </p>
+            </div>
+
+            <div style={{ height: 1, backgroundColor: "#1e456d" }} />
+
+            {/* Contact Numbers (BOTH NUMBERS) */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
+              <div style={{ fontSize: "0.78rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#38a8f5" }}>
+                Direct Contact Numbers:
               </div>
 
-              {/* Address Placeholder */}
-              <div className="flex items-start gap-3.5 pt-2 border-t border-[#263D57]">
-                <div className="p-2.5 bg-[#263D57] rounded-sm text-[#F28C28] shrink-0">
-                  <MapPin className="w-5 h-5" />
+              {/* Primary Phone */}
+              <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
+                <div
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: 8,
+                    backgroundColor: "#164673",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "#38a8f5",
+                    flexShrink: 0,
+                    border: "1px solid #1e7fd4",
+                  }}
+                >
+                  <Phone style={{ width: 20, height: 20 }} />
                 </div>
-                <div className="text-sm">
-                  <strong className="block text-slate-200">Factory / Workshop Address:</strong>
-                  <p className="text-slate-300 leading-relaxed mt-0.5">
-                    {COMPANY_CONFIG.address.fullAddress}
-                  </p>
-                </div>
-              </div>
-
-              {/* Phone Placeholder */}
-              <div className="flex items-start gap-3.5 pt-2 border-t border-[#263D57]">
-                <div className="p-2.5 bg-[#263D57] rounded-sm text-[#F28C28] shrink-0">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div className="text-sm">
-                  <strong className="block text-slate-200">Phone Numbers:</strong>
-                  <p className="text-slate-300 mt-0.5">
-                    <a
-                      href={`tel:${COMPANY_CONFIG.phoneRaw}`}
-                      className="hover:text-[#F28C28] transition-colors"
-                    >
-                      {COMPANY_CONFIG.phoneDisplay}
-                    </a>{" "}
-                    /{" "}
-                    <a
-                      href={`tel:${COMPANY_CONFIG.secondaryPhone.replace(/\s+/g, "")}`}
-                      className="hover:text-[#F28C28] transition-colors"
-                    >
-                      {COMPANY_CONFIG.secondaryPhone}
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              {/* Email Placeholder */}
-              <div className="flex items-start gap-3.5 pt-2 border-t border-[#263D57]">
-                <div className="p-2.5 bg-[#263D57] rounded-sm text-[#F28C28] shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div className="text-sm">
-                  <strong className="block text-slate-200">Official Email:</strong>
-                  <p className="text-slate-300 mt-0.5">
-                    <a
-                      href={`mailto:${COMPANY_CONFIG.email}`}
-                      className="hover:text-[#F28C28] transition-colors"
-                    >
-                      {COMPANY_CONFIG.email}
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              {/* WhatsApp Placeholder */}
-              <div className="flex items-start gap-3.5 pt-2 border-t border-[#263D57]">
-                <div className="p-2.5 bg-[#25D366] text-white rounded-sm shrink-0">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div className="text-sm">
-                  <strong className="block text-slate-200">Instant WhatsApp Support:</strong>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: "0.75rem", color: "#94a3b8", fontWeight: 600, textTransform: "uppercase" }}>
+                    Primary Contact (Call / Inquiries)
+                  </div>
                   <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-300 hover:text-white transition-colors underline block mt-0.5"
+                    href={`tel:${COMPANY_CONFIG.phoneRaw}`}
+                    style={{
+                      display: "inline-block",
+                      fontSize: "1.15rem",
+                      fontWeight: 800,
+                      color: "#ffffff",
+                      textDecoration: "none",
+                      marginTop: "0.2rem",
+                      transition: "color 0.2s",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#38a8f5")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "#ffffff")}
                   >
-                    Chat Directly on +91 {COMPANY_CONFIG.whatsappNumber.slice(2)}
+                    {COMPANY_CONFIG.phoneDisplay}
                   </a>
+                  <div style={{ fontSize: "0.75rem", color: "#64748b" }}>
+                    Lathe Machining &amp; OEM Machine Sales
+                  </div>
                 </div>
               </div>
 
-              {/* Working Hours */}
-              <div className="flex items-start gap-3.5 pt-2 border-t border-[#263D57]">
-                <div className="p-2.5 bg-[#263D57] rounded-sm text-[#F28C28] shrink-0">
-                  <Clock className="w-5 h-5" />
+              {/* Secondary Phone */}
+              <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
+                <div
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: 8,
+                    backgroundColor: "#164673",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "#38a8f5",
+                    flexShrink: 0,
+                    border: "1px solid #1e7fd4",
+                  }}
+                >
+                  <Phone style={{ width: 20, height: 20 }} />
                 </div>
-                <div className="text-sm">
-                  <strong className="block text-slate-200">Operating Hours:</strong>
-                  <p className="text-slate-300 mt-0.5">{COMPANY_CONFIG.workingHours}</p>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: "0.75rem", color: "#94a3b8", fontWeight: 600, textTransform: "uppercase" }}>
+                    Secondary Contact (Alternative No.)
+                  </div>
+                  <a
+                    href={`tel:${COMPANY_CONFIG.secondaryPhoneRaw}`}
+                    style={{
+                      display: "inline-block",
+                      fontSize: "1.15rem",
+                      fontWeight: 800,
+                      color: "#ffffff",
+                      textDecoration: "none",
+                      marginTop: "0.2rem",
+                      transition: "color 0.2s",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#38a8f5")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "#ffffff")}
+                  >
+                    {COMPANY_CONFIG.secondaryPhone}
+                  </a>
+                  <div style={{ fontSize: "0.75rem", color: "#64748b" }}>
+                    Workshop In-Charge &amp; Spare Parts Support
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Trust Assurance Badge */}
-            <div className="p-5 bg-[#F4F6F8] rounded-sm border border-[#E2E8F0] flex items-center gap-3">
-              <ShieldCheck className="w-6 h-6 text-[#172B45] shrink-0" />
-              <div className="text-xs text-slate-600">
-                <strong className="text-[#172B45] block font-semibold">Strict Privacy &amp; Non-Disclosure:</strong>
-                Your drawings, CAD files, and technical specifications are protected under strict B2B confidentiality.
+            <div style={{ height: 1, backgroundColor: "#1e456d" }} />
+
+            {/* Address */}
+            <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
+              <div
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 8,
+                  backgroundColor: "#164673",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#f28c28",
+                  flexShrink: 0,
+                  border: "1px solid #1e7fd4",
+                }}
+              >
+                <MapPin style={{ width: 20, height: 20 }} />
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: "0.75rem", color: "#94a3b8", fontWeight: 600, textTransform: "uppercase" }}>
+                  Factory &amp; Workshop Address
+                </div>
+                <p
+                  style={{
+                    fontSize: "0.95rem",
+                    color: "#f1f5f9",
+                    lineHeight: 1.55,
+                    marginTop: "0.25rem",
+                    marginBottom: "0.6rem",
+                  }}
+                >
+                  {COMPANY_CONFIG.address.fullAddress}
+                </p>
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.35rem",
+                    fontSize: "0.82rem",
+                    color: "#38a8f5",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                    borderBottom: "1px dashed #38a8f5",
+                    paddingBottom: "1px",
+                  }}
+                >
+                  <span>Open in Google Maps</span>
+                  <ExternalLink style={{ width: 13, height: 13 }} />
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Complete Quotation Form */}
-          <div className="lg:col-span-7">
-            <div className="bg-[#F4F6F8] p-8 sm:p-10 rounded-sm border border-[#E2E8F0] shadow-md">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          {/* ================= RIGHT COLUMN: INTERACTIVE ENQUIRY FORM ================= */}
+          <div
+            style={{
+              backgroundColor: "#ffffff",
+              borderRadius: 12,
+              padding: "2.5rem 2rem",
+              boxShadow: "0 14px 35px rgba(16, 59, 100, 0.08)",
+              border: "1px solid #cbdceb",
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <div style={{ borderBottom: "1px solid #e2e8f0", paddingBottom: "1.25rem", marginBottom: "1.75rem" }}>
+              <span
+                style={{
+                  fontSize: "0.75rem",
+                  fontWeight: 800,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.08em",
+                  color: "#1e7fd4",
+                  display: "block",
+                  marginBottom: "0.25rem",
+                }}
+              >
+                Instant Quotation &amp; Query Form
+              </span>
+              <h3
+                style={{
+                  color: "#0b1f36",
+                  fontSize: "1.65rem",
+                  fontWeight: 900,
+                  margin: 0,
+                  letterSpacing: "-0.015em",
+                }}
+              >
+                Send Us a Message
+              </h3>
+              <p style={{ color: "#64748b", fontSize: "0.875rem", marginTop: "0.35rem", margin: 0 }}>
+                Our technical engineering team will get back to you promptly.
+              </p>
+            </div>
+
+            {/* Feedback Notifications */}
+            {status === "success" && (
+              <div
+                style={{
+                  marginBottom: "1.5rem",
+                  padding: "1rem 1.25rem",
+                  backgroundColor: "#ecfdf5",
+                  border: "1px solid #6ee7b7",
+                  borderRadius: 8,
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "0.75rem",
+                }}
+              >
+                <CheckCircle2 style={{ width: 22, height: 22, color: "#059669", flexShrink: 0, marginTop: 2 }} />
                 <div>
-                  <h3 className="text-2xl font-bold text-[#172B45]">
-                    Request a Custom Quotation
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    We typically respond within 2 to 4 business hours.
+                  <h4 style={{ margin: 0, fontSize: "0.92rem", fontWeight: 700, color: "#065f46" }}>
+                    Thank You! Your enquiry has been received successfully.
+                  </h4>
+                  <p style={{ margin: "0.25rem 0 0 0", fontSize: "0.82rem", color: "#047857", lineHeight: 1.45 }}>
+                    Our engineering experts will review your details and reach out to you shortly. For immediate assistance, feel free to connect directly via WhatsApp.
                   </p>
                 </div>
-                <FileText className="w-6 h-6 text-[#F28C28]" />
               </div>
+            )}
 
-              {status === "success" && (
-                <div className="mb-6 p-4 bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-sm flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-bold text-sm">Thank You for Your Enquiry!</h4>
-                    <p className="text-xs mt-0.5">
-                      Your manufacturing requirement has been submitted. Our engineering team will
-                      review the details and reach out to you shortly.
-                    </p>
-                  </div>
-                </div>
-              )}
+            {status === "error" && (
+              <div
+                style={{
+                  marginBottom: "1.5rem",
+                  padding: "1rem 1.25rem",
+                  backgroundColor: "#fef2f2",
+                  border: "1px solid #fca5a5",
+                  borderRadius: 8,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.75rem",
+                }}
+              >
+                <AlertCircle style={{ width: 20, height: 20, color: "#dc2626", flexShrink: 0 }} />
+                <p style={{ margin: 0, fontSize: "0.85rem", fontWeight: 600, color: "#991b1b" }}>
+                  {errorMessage}
+                </p>
+              </div>
+            )}
 
-              {status === "error" && (
-                <div className="mb-6 p-4 bg-red-50 border border-red-300 text-red-800 rounded-sm flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-                  <p className="text-xs font-semibold">{errorMessage}</p>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Name */}
-                  <div>
-                    <label htmlFor="name" className="block text-xs font-bold text-[#172B45] uppercase tracking-wider mb-1.5">
-                      Your Full Name / Company Name <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="e.g. Ramesh Patel / Apex Textiles"
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#172B45] text-slate-800"
-                    />
-                  </div>
-
-                  {/* Phone Number */}
-                  <div>
-                    <label htmlFor="phone" className="block text-xs font-bold text-[#172B45] uppercase tracking-wider mb-1.5">
-                      Phone / Mobile Number <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="e.g. +91 98765 43210"
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#172B45] text-slate-800"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Email */}
-                  <div>
-                    <label htmlFor="email" className="block text-xs font-bold text-[#172B45] uppercase tracking-wider mb-1.5">
-                      Email Address <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="e.g. contact@yourcompany.com"
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#172B45] text-slate-800"
-                    />
-                  </div>
-
-                  {/* Service Required */}
-                  <div>
-                    <label htmlFor="service" className="block text-xs font-bold text-[#172B45] uppercase tracking-wider mb-1.5">
-                      Service Required <span className="text-red-500">*</span>
-                    </label>
-                    <select
-                      id="service"
-                      name="service"
-                      value={formData.service}
-                      onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#172B45] text-slate-800"
-                    >
-                      <option value="Lathe Machine Work (Kharad Work)">Lathe Machine Work (Kharad Work)</option>
-                      <option value="Needle Loom Machine Manufacturing">Needle Loom Machine Manufacturing</option>
-                      <option value="Needle Loom Spare Parts Manufacturing">Needle Loom Spare Parts Manufacturing</option>
-                      <option value="Custom Die Manufacturing">Custom Die Manufacturing</option>
-                      <option value="Drilling Machine Work">Drilling Machine Work</option>
-                      <option value="Grinding Work">Grinding Work</option>
-                      <option value="Welding and Fabrication">Welding and Fabrication</option>
-                      <option value="Needle Loom Machine Repairing">Needle Loom Machine Repairing</option>
-                      <option value="Industrial Machine Maintenance">Industrial Machine Maintenance</option>
-                      <option value="Custom Industrial Job Work">Custom Industrial Job Work</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Project Details */}
-                <div>
-                  <label htmlFor="details" className="block text-xs font-bold text-[#172B45] uppercase tracking-wider mb-1.5">
-                    Project Details, Material Specs &amp; Quantity
+            {/* Form */}
+            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+              {/* Row 1: Name and Phone */}
+              <div className="contact-form-row">
+                {/* Full Name */}
+                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                  <label
+                    htmlFor="contact-name"
+                    style={{ fontSize: "0.8rem", fontWeight: 700, color: "#1e293b", textTransform: "uppercase", letterSpacing: "0.04em" }}
+                  >
+                    Your Full Name / Company <span style={{ color: "#ef4444" }}>*</span>
                   </label>
-                  <textarea
-                    id="details"
-                    name="details"
-                    rows={4}
-                    value={formData.details}
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
                     onChange={handleChange}
-                    placeholder="Describe your dimensions, material grades (e.g. EN8, SS304), quantity, machine model, or required tolerances..."
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#172B45] text-slate-800 resize-y"
+                    placeholder="e.g. Rahul Sharma / Apex Engineering"
+                    style={{
+                      width: "100%",
+                      padding: "0.75rem 0.9rem",
+                      fontSize: "0.9rem",
+                      borderRadius: 6,
+                      border: "1.5px solid #cbd5e1",
+                      backgroundColor: "#ffffff",
+                      color: "#1e293b",
+                      outline: "none",
+                      transition: "border-color 0.2s",
+                    }}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "#1e7fd4")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "#cbd5e1")}
                   />
                 </div>
 
-                {/* Submit Button */}
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={status === "submitting"}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#F28C28] hover:bg-[#d97718] disabled:opacity-75 text-white font-bold py-3.5 px-6 rounded-sm shadow-md transition-all hover:translate-y-[-1px] text-base cursor-pointer focus:outline-none focus:ring-2 focus:ring-orange-400"
+                {/* Phone Number */}
+                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                  <label
+                    htmlFor="contact-phone"
+                    style={{ fontSize: "0.8rem", fontWeight: 700, color: "#1e293b", textTransform: "uppercase", letterSpacing: "0.04em" }}
                   >
-                    <Send className="w-5 h-5" />
-                    <span>{status === "submitting" ? "Submitting Enquiry..." : "Submit Enquiry"}</span>
-                  </button>
+                    Mobile / WhatsApp No. <span style={{ color: "#ef4444" }}>*</span>
+                  </label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="e.g. +91 98765 43210"
+                    style={{
+                      width: "100%",
+                      padding: "0.75rem 0.9rem",
+                      fontSize: "0.9rem",
+                      borderRadius: 6,
+                      border: "1.5px solid #cbd5e1",
+                      backgroundColor: "#ffffff",
+                      color: "#1e293b",
+                      outline: "none",
+                      transition: "border-color 0.2s",
+                    }}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "#1e7fd4")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "#cbd5e1")}
+                  />
+                </div>
+              </div>
+
+              {/* Row 2: Email and Service */}
+              <div className="contact-form-row">
+                {/* Email Address */}
+                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                  <label
+                    htmlFor="contact-email"
+                    style={{ fontSize: "0.8rem", fontWeight: 700, color: "#1e293b", textTransform: "uppercase", letterSpacing: "0.04em" }}
+                  >
+                    Email Address <span style={{ color: "#94a3b8", fontWeight: 500 }}>(Optional)</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="e.g. contact@domain.com"
+                    style={{
+                      width: "100%",
+                      padding: "0.75rem 0.9rem",
+                      fontSize: "0.9rem",
+                      borderRadius: 6,
+                      border: "1.5px solid #cbd5e1",
+                      backgroundColor: "#ffffff",
+                      color: "#1e293b",
+                      outline: "none",
+                      transition: "border-color 0.2s",
+                    }}
+                    onFocus={(e) => (e.currentTarget.style.borderColor = "#1e7fd4")}
+                    onBlur={(e) => (e.currentTarget.style.borderColor = "#cbd5e1")}
+                  />
                 </div>
 
-                <p className="text-[11px] text-slate-500 text-center">
-                  By submitting, you agree to receive technical communication and quotations from our team.
-                </p>
-              </form>
-            </div>
+                {/* Service Requirement */}
+                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                  <label
+                    htmlFor="contact-service"
+                    style={{ fontSize: "0.8rem", fontWeight: 700, color: "#1e293b", textTransform: "uppercase", letterSpacing: "0.04em" }}
+                  >
+                    Requirement / Work Type <span style={{ color: "#ef4444" }}>*</span>
+                  </label>
+                  <select
+                    id="contact-service"
+                    name="service"
+                    value={formData.service}
+                    onChange={handleChange}
+                    style={{
+                      width: "100%",
+                      padding: "0.75rem 0.9rem",
+                      fontSize: "0.9rem",
+                      borderRadius: 6,
+                      border: "1.5px solid #cbd5e1",
+                      backgroundColor: "#ffffff",
+                      color: "#1e293b",
+                      outline: "none",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <option value="Lathe Machine Work (Kharad Work)">Lathe Machine Work (Kharad Turning)</option>
+                    <option value="Needle Loom Machine Manufacturing">Needle Loom Machine Manufacturing</option>
+                    <option value="Needle Loom Spare Parts">Needle Loom Spare Parts</option>
+                    <option value="Tool & Die Manufacturing">Tool &amp; Die Manufacturing</option>
+                    <option value="Drilling & Boring Work">Drilling &amp; Boring Work</option>
+                    <option value="Surface Grinding Work">Surface Grinding Work</option>
+                    <option value="Welding & Fabrication">Welding &amp; Heavy Fabrication</option>
+                    <option value="Machine Repair & Maintenance">Machine Repair &amp; Maintenance</option>
+                    <option value="Custom Engineering Job Work">Custom Engineering Job Work</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Message / Job Details */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                <label
+                  htmlFor="contact-message"
+                  style={{ fontSize: "0.8rem", fontWeight: 700, color: "#1e293b", textTransform: "uppercase", letterSpacing: "0.04em" }}
+                >
+                  Work Details, Dimensions or Specifications
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Describe your job work, material specifications (e.g. EN8, Mild Steel, SS304), quantity, dimensions, or required tolerances..."
+                  style={{
+                    width: "100%",
+                    padding: "0.75rem 0.9rem",
+                    fontSize: "0.9rem",
+                    borderRadius: 6,
+                    border: "1.5px solid #cbd5e1",
+                    backgroundColor: "#ffffff",
+                    color: "#1e293b",
+                    outline: "none",
+                    resize: "vertical",
+                    lineHeight: 1.5,
+                  }}
+                  onFocus={(e) => (e.currentTarget.style.borderColor = "#1e7fd4")}
+                  onBlur={(e) => (e.currentTarget.style.borderColor = "#cbd5e1")}
+                />
+              </div>
+
+              {/* Action Buttons */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", paddingTop: "0.5rem" }}>
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  style={{
+                    flex: "1 1 200px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "0.5rem",
+                    backgroundColor: "#103b64",
+                    color: "#ffffff",
+                    fontSize: "0.95rem",
+                    fontWeight: 700,
+                    padding: "0.85rem 1.5rem",
+                    borderRadius: 6,
+                    border: "none",
+                    cursor: status === "submitting" ? "not-allowed" : "pointer",
+                    boxShadow: "0 4px 12px rgba(16, 59, 100, 0.25)",
+                    transition: "all 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    if (status !== "submitting") e.currentTarget.style.backgroundColor = "#164673";
+                  }}
+                  onMouseLeave={(e) => {
+                    if (status !== "submitting") e.currentTarget.style.backgroundColor = "#103b64";
+                  }}
+                >
+                  <Send style={{ width: 17, height: 17 }} />
+                  <span>{status === "submitting" ? "Submitting..." : "Submit Enquiry"}</span>
+                </button>
+
+                <a
+                  href={whatsappDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    flex: "1 1 180px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "0.5rem",
+                    backgroundColor: "#25D366",
+                    color: "#ffffff",
+                    fontSize: "0.95rem",
+                    fontWeight: 700,
+                    padding: "0.85rem 1.25rem",
+                    borderRadius: 6,
+                    textDecoration: "none",
+                    boxShadow: "0 4px 12px rgba(37, 211, 102, 0.25)",
+                    transition: "background-color 0.2s",
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#20ba5a")}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#25D366")}
+                >
+                  <MessageSquare style={{ width: 17, height: 17 }} />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+
+              <div style={{ fontSize: "0.75rem", color: "#64748b", textAlign: "center", marginTop: "0.25rem" }}>
+                🔒 Your privacy is strictly protected. Direct factory B2B engineering support.
+              </div>
+            </form>
           </div>
         </div>
       </div>

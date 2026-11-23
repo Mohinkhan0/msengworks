@@ -20,10 +20,9 @@ export default function Header() {
   const navLinks = [
     { name: "Home", href: "#hero" },
     { name: "About Us", href: "#about" },
-    { name: "Lathe Machining", href: "#slide-1" },
-    { name: "Needle Loom OEM", href: "#slide-2" },
-    { name: "Tool & Die Works", href: "#slide-3" },
-    { name: "Contact & Factory", href: "#contact-footer" },
+    { name: "Our Services", href: "#services" },
+    { name: "Our Products", href: "#products" },
+    { name: "Contact & Factory", href: "#contact" },
   ];
 
   return (

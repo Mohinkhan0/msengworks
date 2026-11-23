@@ -27,12 +27,12 @@ export default function AboutSection() {
       style={{
         backgroundColor: "#ffffff",
         color: "#1e293b",
-        padding: "5rem 1.5rem",
+        padding: "4.5rem clamp(2rem, 6vw, 5rem)",
         borderTop: "1px solid #e2e8f0",
         borderBottom: "1px solid #e2e8f0",
       }}
     >
-      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1180, margin: "0 auto", width: "100%" }}>
         <div className="about-grid">
           {/* Left Column: Image with Badge */}
           <div className="about-image-col" style={{ position: "relative" }}>
@@ -200,7 +200,7 @@ export default function AboutSection() {
               }}
             >
               <a
-                href="#contact-footer"
+                href="#contact"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",

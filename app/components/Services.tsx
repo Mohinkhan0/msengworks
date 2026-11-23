@@ -1,143 +1,236 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowRight,
+  Sparkles,
   CheckCircle2,
-  Cpu,
-  Layers,
-  Wrench,
-  Cog,
-  Hammer,
-  RotateCcw,
 } from "lucide-react";
 import { SERVICES_DATA } from "../data/companyData";
-
-const iconMap: Record<string, React.ReactNode> = {
-  "lathe-machine-work": <Cog className="w-5 h-5 text-[#F28C28]" />,
-  "needle-loom-manufacturing": <Cpu className="w-5 h-5 text-[#F28C28]" />,
-  "needle-loom-spare-parts": <Layers className="w-5 h-5 text-[#F28C28]" />,
-  "custom-die-manufacturing": <Hammer className="w-5 h-5 text-[#F28C28]" />,
-  "drilling-grinding-welding": <Wrench className="w-5 h-5 text-[#F28C28]" />,
-  "repairing-and-maintenance": <RotateCcw className="w-5 h-5 text-[#F28C28]" />,
-};
 
 export default function Services() {
   return (
     <section
       id="services"
-      aria-label="Industrial Manufacturing & Engineering Services"
-      className="py-16 md:py-24 bg-[#F4F6F8] text-[#252B33] border-y border-[#E2E8F0]"
+      aria-label="Our Industrial Manufacturing & Engineering Services"
+      style={{
+        backgroundColor: "#f4f8fc",
+        padding: "3.75rem clamp(2rem, 6vw, 5rem)",
+        borderTop: "1px solid #cbdceb",
+        borderBottom: "1px solid #cbdceb",
+      }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div style={{ maxWidth: 1180, margin: "0 auto", width: "100%" }}>
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#172B45] text-white text-xs font-bold tracking-widest uppercase">
-            <Cog className="w-3.5 h-3.5 text-[#F28C28]" />
+        <div style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 2.25rem auto" }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.4rem",
+              padding: "0.25rem 0.85rem",
+              borderRadius: 9999,
+              backgroundColor: "#103b64",
+              color: "#38a8f5",
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.07em",
+              marginBottom: "0.6rem",
+              boxShadow: "0 2px 6px rgba(16, 59, 100, 0.15)",
+            }}
+          >
+            <Sparkles style={{ width: 13, height: 13, color: "#f28c28" }} />
             <span>Industrial Capabilities</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#172B45] tracking-tight">
-            Our Industrial Manufacturing &amp; Engineering Services
+
+          <h2
+            style={{
+              color: "#0b1f36",
+              fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
+              fontWeight: 900,
+              letterSpacing: "-0.02em",
+              lineHeight: 1.2,
+              margin: "0 0 0.5rem 0",
+            }}
+          >
+            Our Engineering <span style={{ color: "#1e7fd4" }}>Services</span>
           </h2>
-          <p className="text-base text-slate-600 leading-relaxed">
-            Delivering high-precision machining, custom machine fabrication, die making, and rapid
-            industrial repair services engineered to exacting industrial tolerances.
+
+          <p
+            style={{
+              color: "#475569",
+              fontSize: "0.92rem",
+              lineHeight: 1.5,
+              margin: 0,
+            }}
+          >
+            Delivering high-precision lathe machining, custom needle loom machine manufacturing, 
+            tool &amp; die making, and heavy fabrication engineered to exacting industrial tolerances.
           </p>
         </div>
 
-        {/* 6 Premium Service Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* 6 Services Grid (Clean Compact Cards without buttons) */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+            gap: "1.25rem",
+          }}
+        >
           {SERVICES_DATA.map((service, index) => (
             <article
               key={service.id}
-              className="bg-white rounded-sm border border-[#E2E8F0] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group overflow-hidden"
+              style={{
+                backgroundColor: "#ffffff",
+                borderRadius: 10,
+                border: "1px solid #cbdceb",
+                overflow: "hidden",
+                boxShadow: "0 4px 14px rgba(16, 59, 100, 0.06)",
+                display: "flex",
+                flexDirection: "column",
+                transition: "transform 0.2s, box-shadow 0.2s",
+              }}
             >
-              {/* Service Card Image */}
-              <div className="relative h-56 w-full overflow-hidden bg-slate-900">
+              {/* Card Image */}
+              <div
+                style={{
+                  position: "relative",
+                  height: 140,
+                  width: "100%",
+                  backgroundColor: "#0b1f36",
+                  overflow: "hidden",
+                }}
+              >
                 <Image
                   src={service.imageUrl}
                   alt={service.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500 brightness-95"
+                  style={{
+                    objectFit: "cover",
+                  }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#172B45]/80 via-transparent to-transparent" />
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    background: "linear-gradient(180deg, rgba(11,31,54,0.1) 0%, rgba(11,31,54,0.7) 100%)",
+                  }}
+                />
 
-                {/* Service Tag Badge */}
-                <div className="absolute top-3 left-3 bg-[#172B45]/90 backdrop-blur-sm text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm border border-slate-600/50">
+                {/* Badge */}
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 8,
+                    left: 8,
+                    backgroundColor: "rgba(11, 31, 54, 0.9)",
+                    color: "#38a8f5",
+                    fontSize: "0.68rem",
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em",
+                    padding: "0.22rem 0.55rem",
+                    borderRadius: 4,
+                    border: "1px solid rgba(56, 168, 245, 0.3)",
+                    backdropFilter: "blur(4px)",
+                  }}
+                >
                   {service.tag}
                 </div>
 
-                {/* Service Number */}
-                <div className="absolute bottom-3 right-3 text-2xl font-black text-white/70 font-mono">
+                {/* Number */}
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 6,
+                    right: 10,
+                    fontSize: "1.25rem",
+                    fontWeight: 900,
+                    color: "rgba(255, 255, 255, 0.8)",
+                    fontFamily: "var(--font-mono), monospace",
+                    lineHeight: 1,
+                  }}
+                >
                   0{index + 1}
                 </div>
               </div>
 
-              {/* Service Card Content */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    {iconMap[service.id]}
-                    <span className="text-xs uppercase font-bold tracking-wider text-[#F28C28]">
-                      {service.subtitle}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-[#172B45] group-hover:text-[#F28C28] transition-colors leading-snug">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {service.shortDescription}
-                  </p>
-                </div>
+              {/* Card Content (No Bottom Buttons) */}
+              <div
+                style={{
+                  padding: "1.1rem 1.2rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  flex: 1,
+                  gap: "0.65rem",
+                }}
+              >
+                <h3
+                  style={{
+                    fontSize: "1.05rem",
+                    fontWeight: 800,
+                    color: "#0b1f36",
+                    lineHeight: 1.25,
+                    margin: 0,
+                  }}
+                >
+                  {service.title}
+                </h3>
 
-                {/* Key Bullet Points */}
-                <ul className="space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#F28C28] shrink-0" />
+                <p
+                  style={{
+                    fontSize: "0.8125rem",
+                    color: "#64748b",
+                    lineHeight: 1.45,
+                    margin: 0,
+                  }}
+                >
+                  {service.shortDescription}
+                </p>
+
+                {/* Features List */}
+                <ul
+                  style={{
+                    listStyle: "none",
+                    padding: 0,
+                    margin: "0.2rem 0 0 0",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.35rem",
+                    borderTop: "1px solid #f1f5f9",
+                    paddingTop: "0.6rem",
+                  }}
+                >
+                  {service.features.slice(0, 3).map((feature, idx) => (
+                    <li
+                      key={idx}
+                      style={{
+                        display: "flex",
+                        alignItems: "flex-start",
+                        gap: "0.45rem",
+                        fontSize: "0.78rem",
+                        color: "#334155",
+                        lineHeight: 1.35,
+                      }}
+                    >
+                      <CheckCircle2
+                        style={{
+                          width: 14,
+                          height: 14,
+                          color: "#1e7fd4",
+                          flexShrink: 0,
+                          marginTop: 1.5,
+                        }}
+                      />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-
-                {/* Learn More / Enquiry Action */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <Link
-                    href={`#contact`}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#172B45] group-hover:text-[#F28C28] transition-colors"
-                    aria-label={`Inquire about ${service.title}`}
-                  >
-                    <span>Learn More &amp; Inquire</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-
-                  <span className="text-[11px] font-mono text-slate-400">Custom Spec</span>
-                </div>
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Bottom Banner */}
-        <div className="mt-12 p-6 bg-[#172B45] text-white rounded-sm flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-[#263D57] rounded-sm text-[#F28C28]">
-              <Wrench className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="font-bold text-base">Require Custom Job Work or Drawing Review?</h4>
-              <p className="text-xs text-slate-300">
-                Send us your 2D/3D component drawings or courier physical samples for prototype inspection.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="#contact"
-            className="shrink-0 bg-[#F28C28] hover:bg-[#d97718] text-white font-semibold text-sm px-6 py-2.5 rounded-sm shadow transition-colors"
-          >
-            Submit Engineering Drawings
-          </Link>
         </div>
       </div>
     </section>
