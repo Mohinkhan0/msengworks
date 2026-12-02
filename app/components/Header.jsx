@@ -280,8 +280,7 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Left Drawer & Backdrop */}
-      {/* Backdrop Overlay */}
+     
       <div
         onClick={() => setMobileMenuOpen(false)}
         style={{
