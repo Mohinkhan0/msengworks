@@ -103,9 +103,9 @@ export default function ContactSection() {
           </p>
         </div>
 
-        {/* Two Column Layout: Left Details + Right Form */}
+
         <div className="contact-section-grid">
-          {/* ================= LEFT COLUMN: CONTACT DETAILS & ADDRESS ================= */}
+
           <div
             style={{
               backgroundColor: "#0b1f36",
