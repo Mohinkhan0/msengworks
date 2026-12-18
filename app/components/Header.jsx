@@ -149,7 +149,7 @@ export default function Header() {
         >
           {/* Brand Logo */}
           <Link
-            href="#hero"
+            href="/"
             style={{
               display: "flex",
               alignItems: "center",
