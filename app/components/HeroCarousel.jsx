@@ -86,7 +86,6 @@ export default function HeroCarousel() {
         overflow: "hidden",
         userSelect: "none",
         minHeight: 480,
-        marginTop: "1rem",
       }}
     >
       {/* Slides Container */}
