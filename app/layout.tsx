@@ -50,6 +50,7 @@ export const metadata: Metadata = {
   publisher: COMPANY_CONFIG.name,
   icons: {
     icon: "/img/logo.jpg",
+    shortcut: "/img/logo.jpg",
     apple: "/img/logo.jpg",
   },
   formatDetection: {

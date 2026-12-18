@@ -86,6 +86,7 @@ export default function HeroCarousel() {
         overflow: "hidden",
         userSelect: "none",
         minHeight: 480,
+        marginTop: "1rem",
       }}
     >
       {/* Slides Container */}
@@ -131,7 +132,7 @@ export default function HeroCarousel() {
                   sizes="100vw"
                   style={{
                     objectFit: "cover",
-                    objectPosition: "center",
+                    objectPosition: "center top",
                     filter: "brightness(0.88) contrast(1.12) saturate(1.15)",
                     transform: isActive ? "scale(1)" : "scale(1.05)",
                     transition: "transform 1.2s ease-out",

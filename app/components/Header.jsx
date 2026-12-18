@@ -18,11 +18,11 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: "Home", href: "#hero" },
-    { name: "About Us", href: "#about" },
-    { name: "Our Services", href: "#services" },
-    { name: "Our Products", href: "#products" },
-    { name: "Contact & Factory", href: "#contact" },
+    { name: "Home", href: "/#hero" },
+    { name: "About Us", href: "/#about" },
+    { name: "Our Services", href: "/#services" },
+    { name: "Our Products", href: "/#products" },
+    { name: "Contact Us", href: "/contact" },
   ];
 
   return (
