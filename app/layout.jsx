@@ -1,4 +1,3 @@
-import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import JsonLd from "./components/JsonLd";
@@ -16,14 +15,14 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-export const viewport: Viewport = {
+export const viewport = {
   themeColor: "#103b64",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
-export const metadata: Metadata = {
+export const metadata = {
   metadataBase: new URL(COMPANY_CONFIG.canonicalUrl),
   title: {
     default: `Lathe Machine Work & Needle Loom Manufacturer | ${COMPANY_CONFIG.shortName}`,
@@ -100,11 +99,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }) {
   return (
     <html
       lang="en"

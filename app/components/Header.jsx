@@ -45,7 +45,7 @@ export default function Header() {
           color: "#cbd5e1",
           borderBottom: "1px solid #1e456d",
           fontSize: "0.75rem",
-          padding: "0.5rem 1rem",
+          padding: "0.5rem clamp(1rem, 4vw, 3.5rem)",
         }}
       >
         <div
@@ -134,7 +134,7 @@ export default function Header() {
           height: 72,
           display: "flex",
           alignItems: "center",
-          padding: "0 1rem",
+          padding: "0 clamp(1rem, 4vw, 3.5rem)",
         }}
       >
         <div
@@ -188,7 +188,36 @@ export default function Header() {
                 priority
               />
             </div>
-
+            <div
+              className="header-mobile-brand-text"
+              style={{
+                flexDirection: "column",
+                lineHeight: 1.2,
+              }}
+            >
+              <span
+                style={{
+                  color: "#ffffff",
+                  fontSize: "0.95rem",
+                  fontWeight: 800,
+                  letterSpacing: "0.01em",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {COMPANY_CONFIG.shortName}
+              </span>
+              <span
+                style={{
+                  color: "#38a8f5",
+                  fontSize: "0.65rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.02em",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {COMPANY_CONFIG.tagline}
+              </span>
+            </div>
           </Link>
 
           {/* Navigation Links */}

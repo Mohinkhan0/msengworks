@@ -882,6 +882,10 @@ button {
   display: none;
 }
 
+.header-mobile-brand-text {
+  display: none;
+}
+
 /* About Section */
 .about-grid {
   display: grid;
@@ -925,6 +929,10 @@ button {
   .header-logo-container {
     width: 40px !important;
     height: 40px !important;
+  }
+
+  .header-mobile-brand-text {
+    display: flex !important;
   }
 
   .header-tagline {

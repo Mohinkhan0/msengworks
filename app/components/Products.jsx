@@ -12,21 +12,7 @@ import {
 } from "lucide-react";
 import { COMPANY_CONFIG } from "../data/companyData";
 
-interface NeedleLoomProduct {
-  id: string;
-  tag: string;
-  heads: string;
-  model: string;
-  price: string;
-  priceNote: string;
-  description: string;
-  quickSpecs: string[];
-  moreSpecs: { label: string; value: string }[];
-  imageUrl: string;
-  imageAlt: string;
-}
-
-const NEEDLE_LOOM_PRODUCTS: NeedleLoomProduct[] = [
+const NEEDLE_LOOM_PRODUCTS = [
   {
     id: "loom-2-head",
     tag: "2-Head High-Speed",
@@ -102,9 +88,9 @@ const NEEDLE_LOOM_PRODUCTS: NeedleLoomProduct[] = [
 ];
 
 export default function Products() {
-  const [expandedCard, setExpandedCard] = useState<string | null>(null);
+  const [expandedCard, setExpandedCard] = useState(null);
 
-  const toggleExpand = (id: string) => {
+  const toggleExpand = (id) => {
     setExpandedCard((prev) => (prev === id ? null : id));
   };
 
