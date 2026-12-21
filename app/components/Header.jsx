@@ -19,7 +19,7 @@ export default function Header() {
 
   const navLinks = [
     { name: "Home", href: "/#hero" },
-    { name: "About Us", href: "/#about" },
+    { name: "About Us", href: "/about" },
     { name: "Our Services", href: "/#services" },
     { name: "Our Products", href: "/#products" },
     { name: "Contact Us", href: "/contact" },
