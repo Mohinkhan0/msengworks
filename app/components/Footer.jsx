@@ -181,11 +181,11 @@ export default function Footer() {
             </h4>
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "0.625rem" }}>
               {[
-                { name: "Home", href: "#hero" },
-                { name: "About Us", href: "#about" },
-                { name: "Lathe Kharad Machining", href: "#slide-1" },
-                { name: "Needle Loom Machinery", href: "#slide-2" },
-                { name: "Tool & Die Manufacturing", href: "#slide-3" },
+                { name: "Home", href: "/" },
+                { name: "About Us", href: "/about" },
+                { name: "Needle Loom Machinery", href: "/needle-loom-machine-manufacturer" },
+                { name: "Blog & Insights", href: "/blog" },
+                { name: "Contact Us", href: "/contact" },
               ].map((link) => (
                 <li key={link.name}>
                   <Link
