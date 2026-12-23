@@ -24,6 +24,10 @@ export const metadata = {
   alternates: {
     canonical: "/metal-drilling-services",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: "Metal Drilling & Boring Services | MS Engineering Works",
     description:
@@ -32,6 +36,21 @@ export const metadata = {
     siteName: COMPANY_CONFIG.name,
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/img/metal-drilling.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Industrial radial metal drilling machine at MS Engineering Works",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Metal Drilling & Boring Services | MS Engineering Works",
+    description:
+      "Radial drilling, PCD drilling, precision boring, and tapping services in Modinagar, Ghaziabad, and across India.",
+    images: ["/img/metal-drilling.jpg"],
   },
 };
 
@@ -80,6 +99,34 @@ const materials = [
   "Aluminium Alloys",
 ];
 
+const faqs = [
+  {
+    q: "What types of metal drilling services do you offer in Modinagar & Ghaziabad?",
+    a: "We offer radial drilling, multi-hole PCD drilling, precision boring, reaming, counterboring, countersinking, and internal tapping for industrial plates, flanges, shafts, and machine frames.",
+  },
+  {
+    q: "Which metals can you drill and bore?",
+    a: "We machine Mild Steel (MS), EN8, EN19, EN24, EN31, Stainless Steel (SS304/SS316), Cast Iron, Brass, Bronze, and Aluminium alloys.",
+  },
+  {
+    q: "Do you accept single-piece prototypes as well as bulk job work?",
+    a: "Yes, we handle both single-piece custom sample/drawing job work and high-volume batch production with strict dimensional accuracy.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
 export default function MetalDrillingServicesPage() {
   return (
     <div style={{ minHeight: "100vh", backgroundColor: "#ffffff", color: "#0f172a" }}>
@@ -87,7 +134,12 @@ export default function MetalDrillingServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(drillingJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <Header />
+      <main>
 
       {/* Hero Section */}
       <section
@@ -290,6 +342,43 @@ export default function MetalDrillingServicesPage() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section style={{ padding: "3.5rem clamp(1rem, 4vw, 3.5rem)", backgroundColor: "#f8fafc" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <h2
+            style={{
+              fontSize: "1.5rem",
+              fontWeight: 800,
+              color: "#0b1f36",
+              marginBottom: "1.25rem",
+            }}
+          >
+            Frequently Asked Questions
+          </h2>
+          <div style={{ display: "grid", gap: "1rem" }}>
+            {faqs.map((item) => (
+              <div
+                key={item.q}
+                style={{
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #e2e8f0",
+                  borderRadius: 8,
+                  padding: "1.25rem 1.5rem",
+                }}
+              >
+                <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "#103b64", marginBottom: "0.4rem" }}>
+                  {item.q}
+                </h3>
+                <p style={{ color: "#475569", fontSize: "0.925rem", lineHeight: 1.6, margin: 0 }}>
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      </main>
       <ContactSection />
       <Footer />
       <FloatingWhatsApp />
