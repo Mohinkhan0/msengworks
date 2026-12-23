@@ -9,6 +9,7 @@ import {
   Menu,
   X,
   ChevronRight,
+  ChevronDown,
   ShieldCheck,
   FileText,
 } from "lucide-react";
@@ -16,11 +17,21 @@ import { COMPANY_CONFIG } from "../data/companyData";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
+  const serviceLinks = [
+    { name: "Lathe Machine Work (Kharad Work)", href: "/lathe-machine-job-work" },
+    { name: "Metal Drilling Services", href: "/metal-drilling-services" },
+    { name: "Needle Loom Machine Manufacturing", href: "/needle-loom-machine-manufacturer" },
+    { name: "Tool & Die Making", href: "/die-making-in-ghaziabad" },
+    { name: "View All Services", href: "/#services" },
+  ];
 
   const navLinks = [
     { name: "Home", href: "/#hero" },
     { name: "About Us", href: "/about" },
-    { name: "Our Services", href: "/#services" },
+    { name: "Our Services", href: "/#services", hasDropdown: true },
     { name: "Our Products", href: "/#products" },
     { name: "Contact Us", href: "/contact" },
   ];
@@ -232,25 +243,101 @@ export default function Header() {
                 padding: 0,
               }}
             >
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    style={{
-                      color: "#e2e8f0",
-                      fontSize: "0.875rem",
-                      fontWeight: 500,
-                      padding: "0.5rem 0.875rem",
-                      borderRadius: 2,
-                      textDecoration: "none",
-                      display: "block",
-                      transition: "all 0.2s",
-                    }}
+              {navLinks.map((link) =>
+                link.hasDropdown ? (
+                  <li
+                    key={link.name}
+                    style={{ position: "relative" }}
+                    onMouseEnter={() => setServicesDropdownOpen(true)}
+                    onMouseLeave={() => setServicesDropdownOpen(false)}
                   >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
+                    <button
+                      type="button"
+                      onClick={() => setServicesDropdownOpen((prev) => !prev)}
+                      style={{
+                        color: servicesDropdownOpen ? "#38a8f5" : "#e2e8f0",
+                        fontSize: "0.875rem",
+                        fontWeight: 500,
+                        padding: "0.5rem 0.875rem",
+                        borderRadius: 2,
+                        background: "none",
+                        border: "none",
+                        cursor: "pointer",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.3rem",
+                        transition: "all 0.2s",
+                      }}
+                      aria-expanded={servicesDropdownOpen}
+                    >
+                      <span>{link.name}</span>
+                      <ChevronDown
+                        style={{
+                          width: 14,
+                          height: 14,
+                          transform: servicesDropdownOpen ? "rotate(180deg)" : "rotate(0deg)",
+                          transition: "transform 0.2s",
+                        }}
+                      />
+                    </button>
+
+                    {servicesDropdownOpen && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: "100%",
+                          left: 0,
+                          minWidth: 270,
+                          backgroundColor: "#0b1f36",
+                          border: "1px solid #1e456d",
+                          borderRadius: 6,
+                          boxShadow: "0 10px 25px rgba(0, 0, 0, 0.45)",
+                          padding: "0.4rem 0",
+                          zIndex: 60,
+                        }}
+                      >
+                        {serviceLinks.map((subLink) => (
+                          <Link
+                            key={subLink.name}
+                            href={subLink.href}
+                            onClick={() => setServicesDropdownOpen(false)}
+                            style={{
+                              display: "block",
+                              padding: "0.6rem 1rem",
+                              color: "#e2e8f0",
+                              fontSize: "0.825rem",
+                              fontWeight: 500,
+                              textDecoration: "none",
+                              borderBottom: "1px solid rgba(30, 69, 109, 0.4)",
+                              transition: "background-color 0.15s, color 0.15s",
+                            }}
+                          >
+                            {subLink.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                ) : (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      style={{
+                        color: "#e2e8f0",
+                        fontSize: "0.875rem",
+                        fontWeight: 500,
+                        padding: "0.5rem 0.875rem",
+                        borderRadius: 2,
+                        textDecoration: "none",
+                        display: "block",
+                        transition: "all 0.2s",
+                      }}
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                )
+              )}
             </ul>
           </nav>
 
@@ -411,29 +498,100 @@ export default function Header() {
           {/* Navigation Links */}
           <nav style={{ padding: "0.75rem 0.5rem" }}>
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "0.25rem" }}>
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "0.75rem 1rem",
-                      color: "#e2e8f0",
-                      fontSize: "0.9rem",
-                      fontWeight: 600,
-                      textDecoration: "none",
-                      borderRadius: 4,
-                      transition: "background-color 0.2s, color 0.2s",
-                    }}
-                  >
-                    <span>{link.name}</span>
-                    <ChevronRight style={{ width: 16, height: 16, color: "#38a8f5" }} />
-                  </Link>
-                </li>
-              ))}
+              {navLinks.map((link) =>
+                link.hasDropdown ? (
+                  <li key={link.name}>
+                    <button
+                      type="button"
+                      onClick={() => setMobileServicesOpen((prev) => !prev)}
+                      style={{
+                        width: "100%",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        padding: "0.75rem 1rem",
+                        color: "#e2e8f0",
+                        fontSize: "0.9rem",
+                        fontWeight: 600,
+                        background: "none",
+                        border: "none",
+                        cursor: "pointer",
+                        borderRadius: 4,
+                        textAlign: "left",
+                      }}
+                    >
+                      <span>{link.name}</span>
+                      <ChevronDown
+                        style={{
+                          width: 16,
+                          height: 16,
+                          color: "#38a8f5",
+                          transform: mobileServicesOpen ? "rotate(180deg)" : "rotate(0deg)",
+                          transition: "transform 0.2s",
+                        }}
+                      />
+                    </button>
+                    {mobileServicesOpen && (
+                      <ul
+                        style={{
+                          listStyle: "none",
+                          margin: "0.25rem 0 0.25rem 0.75rem",
+                          padding: "0 0 0 0.5rem",
+                          borderLeft: "2px solid #1e456d",
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "0.15rem",
+                        }}
+                      >
+                        {serviceLinks.map((subLink) => (
+                          <li key={subLink.name}>
+                            <Link
+                              href={subLink.href}
+                              onClick={() => {
+                                setMobileServicesOpen(false);
+                                setMobileMenuOpen(false);
+                              }}
+                              style={{
+                                display: "block",
+                                padding: "0.55rem 0.75rem",
+                                color: "#cbd5e1",
+                                fontSize: "0.825rem",
+                                fontWeight: 500,
+                                textDecoration: "none",
+                                borderRadius: 4,
+                              }}
+                            >
+                              {subLink.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ) : (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        padding: "0.75rem 1rem",
+                        color: "#e2e8f0",
+                        fontSize: "0.9rem",
+                        fontWeight: 600,
+                        textDecoration: "none",
+                        borderRadius: 4,
+                        transition: "background-color 0.2s, color 0.2s",
+                      }}
+                    >
+                      <span>{link.name}</span>
+                      <ChevronRight style={{ width: 16, height: 16, color: "#38a8f5" }} />
+                    </Link>
+                  </li>
+                )
+              )}
             </ul>
           </nav>
         </div>
